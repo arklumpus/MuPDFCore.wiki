@@ -63,7 +63,8 @@ if (document.EncryptionState == EncryptionState.Encrypted)
         {
             //The password is correct.
 
-            //Check that the user provided the user password (and not the owner password) and that the document is thus unlocked.
+            //Check that the user provided the user password (and not the owner password) and that the document
+            //is thus unlocked.
             if (pswType.HasFlag(PasswordTypes.User) && document.EncryptionState == EncryptionState.Unlocked)
             {
                 //All is fine.
@@ -89,8 +90,8 @@ if (document.EncryptionState == EncryptionState.Encrypted)
     }
     else
     {
-        //If the document could not be unlocked, you need to do something (e.g., ask the user for the password again):
-        //rendering methods will fail, throwing a DocumentLockedException.
+        //If the document could not be unlocked, you need to do something (e.g., ask the user for the password
+        //again): rendering methods will fail, throwing a DocumentLockedException.
     }
 }
 ```
@@ -150,7 +151,8 @@ if (document.Restrictions.HasFlag(DocumentRestrictions.Copy))
         {
             //The password is correct.
 
-            //Check that the user provided the owner password (and not the user password) and that the document is thus unlocked.
+            //Check that the user provided the owner password (and not the user password) and that the document
+            //is thus unlocked.
             if (pswType.HasFlag(PasswordTypes.Owner) && document.RestrictionState == RestrictionState.Unlocked)
             {
                 //All is fine.
@@ -158,7 +160,8 @@ if (document.Restrictions.HasFlag(DocumentRestrictions.Copy))
             }
             else
             {
-                //The user provided the user password instead of the owner password. The operation should not be allowed.
+                //The user provided the user password instead of the owner password. The operation should
+                //not be allowed.
                 success = false;
             }
         }
@@ -179,7 +182,7 @@ if (success)
 else
 {
     //In this case, copying text from the document is a restricted operation that should not be performed.
-    //Note that if you do not care about complying with the PDF specification, nothing prevents you from allowing the
-    //to copy text even in this case - no exception will be thrown and everything will work fine.
+    //Note that if you do not care about complying with the PDF specification, nothing prevents you from allowing
+    //the user to copy text even in this case - no exception will be thrown and everything will work fine.
 }
 ```
