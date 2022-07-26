@@ -10,7 +10,8 @@ using MuPDFDocument document = new MuPDFDocument(ctx, "path/to/document.pdf");
 //Page index (page 0 is the first page of the document)
 int pageIndex = 0;
 
-//Zoom level, converting document units into pixels. For a PDF document, a 1x zoom level corresponds to a 72dpi resolution.
+//Zoom level, converting document units into pixels. For a PDF document, a 1x zoom level corresponds to a
+//72dpi resolution.
 double zoomLevel = 1;
 
 //Save the first page as a PNG image with transparency, at a 1x zoom level (1pt = 1px).
